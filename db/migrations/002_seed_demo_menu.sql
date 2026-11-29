@@ -44,7 +44,7 @@ INSERT INTO menu_items (
   '/assets/images/cappuccino.svg',
   '/assets/models/cappuccino.glb',
   '/assets/models/cappuccino.usdz',
-  '{"width": 9.5, "depth": 9.5, "height": 9.2}'::jsonb,
+  '{"width": 14.2, "depth": 14.2, "height": 8.8}'::jsonb,
   '{
     "sizes": [
       {"label": "Regular (240 ml)", "priceDeltaInr": 0},

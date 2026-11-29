@@ -19,6 +19,12 @@ function setAssetMimeHeaders(res: Response, filePath: string): void {
     res.setHeader("Content-Type", "model/gltf-binary");
   } else if (filePath.endsWith(".usdz")) {
     res.setHeader("Content-Type", "model/vnd.usdz+zip");
+  } else if (filePath.endsWith(".wasm")) {
+    res.setHeader("Content-Type", "application/wasm");
+  } else if (filePath.endsWith(".js") || filePath.endsWith(".mjs")) {
+    res.setHeader("Content-Type", "application/javascript; charset=utf-8");
+  } else if (filePath.endsWith(".svg")) {
+    res.setHeader("Content-Type", "image/svg+xml");
   }
 }
 
@@ -53,16 +59,19 @@ export function createApp(deps: {
     res.status(404).json({ error: "API route not found." });
   });
 
-  // Static assets directory (images, 3D models, branding) with AR MIME types
-  const publicAssetsDir = path.join(ROOT_DIR, "public", "assets");
-  if (fs.existsSync(publicAssetsDir)) {
-    app.use(
-      "/assets",
-      express.static(publicAssetsDir, {
-        setHeaders: setAssetMimeHeaders,
-        maxAge: deps.config.nodeEnv === "production" ? "1h" : 0
-      })
-    );
+  // Static assets, self-hosted AR runtime binaries, and third-party licenses
+  const publicDir = path.join(ROOT_DIR, "public");
+  for (const mountPath of ["/assets", "/vendor", "/licenses"]) {
+    const dir = path.join(publicDir, mountPath.slice(1));
+    if (fs.existsSync(dir)) {
+      app.use(
+        mountPath,
+        express.static(dir, {
+          setHeaders: setAssetMimeHeaders,
+          maxAge: deps.config.nodeEnv === "production" ? "1h" : 0
+        })
+      );
+    }
   }
 
   // Built React client (served in Cloud Run / production)
@@ -75,9 +84,13 @@ export function createApp(deps: {
       })
     );
 
-    const indexHtmlPath = path.join(clientDistDir, "index.html");
-    app.get(/^(?!\/api\/).*/, (_req, res) => {
-      res.sendFile(indexHtmlPath);
+    // Prevent SPA routing from ever intercepting API, binary models, WASM, or licenses
+    app.use(["/assets", "/vendor", "/licenses"], (_req, res) => {
+      res.status(404).type("text/plain").send("Asset not found.");
+    });
+
+    app.get(/^(?!\/(api|assets|vendor|licenses)\/).*/, (_req, res) => {
+      res.sendFile("index.html", { root: clientDistDir });
     });
   }
 

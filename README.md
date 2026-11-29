@@ -89,7 +89,18 @@ Third-Wave-Lens/
    npm run typecheck
    npm test
    npm run build
+   npm run test:ar
    ```
+
+---
+
+## Spatial AR Experience (`feature/spatial-ar`)
+
+The spatial AR module lives in `src/features/ar/` and uses `@8thwall/engine-binary@1.0.0` + `three@0.183.2` for elevated tabletop SLAM tracking, plus three PBR 3D assets (`cappuccino`, `iced-latte`, `butter-croissant`) in `.glb` and `.usdz` formats under `public/assets/models/`.
+
+- **Standalone AR Demo:** Open `/ar-demo` or `/?arDemo=1`
+- **Integration & Physical-Device Guide:** See [AR-INTEGRATION.md](AR-INTEGRATION.md)
+- **Third-Party Licenses:** Retained in `public/licenses/` (`8thwall-engine-LICENSE.txt`, `three-LICENSE.txt`, `NOTICE.txt`)
 
 ---
 

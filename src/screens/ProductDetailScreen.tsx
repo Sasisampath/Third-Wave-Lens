@@ -65,7 +65,7 @@ export function ProductDetailScreen({
         className="btn-copper"
         onClick={() => onOpenAr(customisation)}
       >
-        View in AR on Your Table
+        View in Spatial AR on Your Table
       </button>
 
       <div className="card" style={{ display: "flex", flexDirection: "column", gap: 10 }}>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import type {
   DrinkCustomisation,
   HealthStatus,
@@ -8,12 +8,19 @@ import type {
   RecommendationResponse
 } from "../shared/types.ts";
 import { api } from "./api/client.ts";
+import type { ARProductId, ARProductInfo } from "./features/ar/types.ts";
+import { AR_DEMO_PRODUCTS } from "./features/ar/fixtures/demoProducts.ts";
 import { AiBaristaScreen } from "./screens/AiBaristaScreen.tsx";
-import { ArExperienceScreen } from "./screens/ArExperienceScreen.tsx";
 import { OrderConfirmationScreen } from "./screens/OrderConfirmationScreen.tsx";
 import { ProductDetailScreen } from "./screens/ProductDetailScreen.tsx";
 import { RecommendationsScreen } from "./screens/RecommendationsScreen.tsx";
 import { WelcomeScreen } from "./screens/WelcomeScreen.tsx";
+
+const LazyCoffeeAR = lazy(() =>
+  import("./features/ar/CoffeeAR.tsx").then((mod) => ({
+    default: mod.CoffeeAR
+  }))
+);
 
 type ScreenName =
   | "welcome"
@@ -33,8 +40,51 @@ const DEFAULT_PREFERENCES: PreferenceInput = {
   freeTextPrompt: "I want something cold, less sweet and under ₹300."
 };
 
+function isStandaloneArRoute(): boolean {
+  if (typeof window === "undefined") return false;
+  return (
+    window.location.pathname === "/ar-demo" ||
+    new URLSearchParams(window.location.search).has("arDemo")
+  );
+}
+
+function toARProductId(slug: string): ARProductId | null {
+  if (
+    slug === "cappuccino" ||
+    slug === "iced-latte" ||
+    slug === "butter-croissant"
+  ) {
+    return slug;
+  }
+  return null;
+}
+
+function mapMenuToARProducts(items: MenuItem[]): ARProductInfo[] {
+  const mapped: ARProductInfo[] = [];
+  for (const item of items) {
+    const id = toARProductId(item.slug);
+    if (!id) continue;
+    mapped.push({
+      id,
+      slug: id,
+      name: item.name,
+      subtitle: item.shortTagline,
+      servingLabel: item.servingSizeLabel,
+      temperatureLabel: item.temperature.toUpperCase(),
+      modelGlbUrl: item.modelGlbPath,
+      modelUsdzUrl: item.modelUsdzPath,
+      imageUrl: item.imagePath,
+      dimensionsCm: item.dimensionsCm,
+      priceLabel: `₹${item.priceInr}`
+    });
+  }
+  return mapped.length > 0 ? mapped : AR_DEMO_PRODUCTS;
+}
+
 export function App() {
-  const [screen, setScreen] = useState<ScreenName>("welcome");
+  const [screen, setScreen] = useState<ScreenName>(() =>
+    isStandaloneArRoute() ? "ar" : "welcome"
+  );
   const [health, setHealth] = useState<HealthStatus | null>(null);
   const [preferences, setPreferences] =
     useState<PreferenceInput>(DEFAULT_PREFERENCES);
@@ -62,6 +112,11 @@ export function App() {
         setHealth(null);
       });
   }, []);
+
+  const arProducts = useMemo(
+    () => mapMenuToARProducts(menuItems),
+    [menuItems]
+  );
 
   const openMenu = async () => {
     setErrorMsg(null);
@@ -106,6 +161,25 @@ export function App() {
     setSuggestedCustomisation(suggested);
     setErrorMsg(null);
     setScreen("product");
+  };
+
+  const handleAddToOrderFromAR = async (productId: ARProductId) => {
+    setErrorMsg(null);
+    const cached = menuItems.find((item) => item.slug === productId);
+    if (cached) {
+      setSelectedItem(cached);
+      setScreen("product");
+      return;
+    }
+
+    try {
+      const data = await api.getMenuItem(productId);
+      setSelectedItem(data.item);
+      setScreen("product");
+    } catch {
+      // Fallback to menu screen if backend is unavailable in standalone AR demo
+      void openMenu();
+    }
   };
 
   const handleConfirmOrder = async (payload: {
@@ -156,7 +230,7 @@ export function App() {
         setScreen(recommendationData ? "recommendations" : "menu");
         break;
       case "ar":
-        setScreen("product");
+        setScreen(selectedItem ? "product" : "welcome");
         break;
       case "confirmation":
         setScreen("welcome");
@@ -165,6 +239,29 @@ export function App() {
         setScreen("welcome");
     }
   };
+
+  if (screen === "ar") {
+    const initialArId =
+      (selectedItem && toARProductId(selectedItem.slug)) ?? "cappuccino";
+    return (
+      <Suspense
+        fallback={
+          <div className="app-viewport">
+            <div className="phone-shell" style={{ justifyContent: "center", alignItems: "center", padding: 24 }}>
+              <p className="body-muted">Preparing Spatial AR experience…</p>
+            </div>
+          </div>
+        }
+      >
+        <LazyCoffeeAR
+          initialProductId={initialArId}
+          products={arProducts}
+          onExit={() => setScreen(selectedItem ? "product" : "welcome")}
+          onAddToOrder={(productId) => void handleAddToOrderFromAR(productId)}
+        />
+      </Suspense>
+    );
+  }
 
   return (
     <div className="app-viewport">
@@ -246,13 +343,6 @@ export function App() {
               setScreen("ar");
             }}
             onConfirmOrder={(payload) => void handleConfirmOrder(payload)}
-          />
-        )}
-
-        {screen === "ar" && selectedItem && (
-          <ArExperienceScreen
-            item={selectedItem}
-            onBackToProduct={() => setScreen("product")}
           />
         )}
 

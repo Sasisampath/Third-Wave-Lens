@@ -2,6 +2,8 @@
 node_modules/
 dist/
 coverage/
+public/vendor/
+*-test-results.json
 
 # Environment & secrets (NEVER commit credentials)
 .env

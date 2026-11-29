@@ -134,11 +134,17 @@ async function setupBrowserFixtures(
           const camera = new THREE.PerspectiveCamera(60, 390 / 844, 0.05, 50);
           const renderer = { dispose: () => { state.stops += 1; } };
           state.xrScene = { scene, camera, renderer };
-          const streamTrack = fakeTrack();
-          const stream = {
-            getTracks: () => [streamTrack],
-            getVideoTracks: () => [streamTrack]
-          };
+          let stream;
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({ video: true });
+          } catch (error) {
+            for (const mod of state.modules) mod.onException?.(error);
+            return;
+          }
+          // XR8 Threejs calls setSize with drawing-buffer pixels during startup.
+          const canvas = document.querySelector("canvas");
+          canvas.style.width = canvas.width + "px";
+          canvas.style.height = canvas.height + "px";
           for (const mod of state.modules) {
             mod.onCameraStatusChange?.({ status: "hasVideo", stream });
             mod.onStart?.({ canvas: document.querySelector("canvas") });
@@ -253,6 +259,26 @@ async function emitFrames(page, payload, count = 4) {
       assert.equal(await page.evaluate(() => window.__TWL_TEST_AR__.runCalls), 0);
       await context.close();
       report.push({ test: "unsupported_device_honest_fallback", status: "pass" });
+    }
+
+    // Regression: DPR > 1 must not feed XR8 inline dimensions back into layout.
+    {
+      const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
+      const page = await context.newPage();
+      await setupBrowserFixtures(page);
+      await page.goto(`${srv.url}/ar-demo?arDebug=1`);
+      await page.getByRole("button", { name: "Enable Camera" }).click();
+      await page.locator('[data-ar-state="SCANNING"]').waitFor();
+      assert.equal(await page.locator(".twl-ar-canvas").evaluate(c => c.clientWidth), 390);
+      assert.equal(await page.locator(".twl-ar-canvas").evaluate(c => c.width), 585);
+      await page.locator(".twl-ar-debug").waitFor();
+      assert.equal(await page.evaluate(() => window.__TWL_TEST_AR__.activeTracks.length), 1);
+      await page.getByRole("button", { name: "Use device AR viewer" }).click();
+      await page.locator("model-viewer[ios-src]").waitFor({ state: "attached" });
+      assert.equal(await page.evaluate(() => window.__TWL_TEST_AR__.activeTracks.some(t => t.readyState === "live")), false);
+      assert.equal(await page.locator("model-viewer").getAttribute("ar-modes"), "scene-viewer quick-look");
+      await context.close();
+      report.push({ test: "retina_canvas_single_camera_native_handoff", status: "pass" });
     }
 
     // 4. Full End-to-End AR flow across mobile viewports (375x812, 390x844, 428x926)

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { AR_ENGINE_VERSION, TabletopARSession } from "./engine/xr8-runtime.ts";
+import { TabletopARSession } from "./engine/xr8-runtime.ts";
 import { initialARSnapshot, scanMessages } from "./engine/tracking.ts";
 import { AR_DEMO_PRODUCTS } from "./fixtures/demoProducts.ts";
-import { useCameraPermission } from "./hooks/useCameraPermission.ts";
+import { ModelViewerStage } from "../../components/ModelViewerStage.tsx";
 import type { ARProductId, ARProductInfo, ARScreenStep } from "./types.ts";
 import { CameraPermissionView } from "./components/CameraPermissionView.tsx";
 import { PlacementControlsBar } from "./components/PlacementControlsBar.tsx";
@@ -29,15 +29,9 @@ export function CoffeeAR({
   onProductChange,
   onAddToOrder
 }: CoffeeARProps) {
-  const {
-    requesting,
-    error: cameraError,
-    errorKind: cameraErrorKind,
-    request: requestCamera,
-    stop: stopPreflightCamera,
-    setError: setCameraError
-  } = useCameraPermission();
-
+  const [native, setNative] = useState(false);
+  const debug = new URLSearchParams(location.search).get("arDebug") === "1";
+  const [,refreshDebug] = useState(0);
   const [permissionGranted, setPermissionGranted] =
     useState<boolean>(skipPermissionGate);
   const [attempt, setAttempt] = useState(0);
@@ -52,23 +46,18 @@ export function CoffeeAR({
     session?.getSnapshot ?? getInitialSnapshot
   );
 
-  latestProductIdRef.current = snapshot.selectedProductId;
-
+  if (session) latestProductIdRef.current = snapshot.selectedProductId;
   const activeProduct =
-    products.find((p) => p.id === snapshot.selectedProductId) ?? products[0];
-
-  const handleEnableCamera = async () => {
-    const stream = await requestCamera();
-    if (!stream) return;
-    // Synchronously release preflight stream BEFORE XR8 opens its rear camera
-    stopPreflightCamera();
-    setPermissionGranted(true);
-    setStep("scan");
-  };
+    products.find((p) => p.id === latestProductIdRef.current) ?? products[0];
 
   useEffect(() => {
-    if (!permissionGranted || !canvasRef.current) return;
-    stopPreflightCamera();
+    if (!debug || !session || native) return;
+    const timer = window.setInterval(() => refreshDebug(n => n + 1), 750);
+    return () => clearInterval(timer);
+  }, [debug, session, native]);
+
+  useEffect(() => {
+    if (native || !permissionGranted || !canvasRef.current) return;
 
     const next = new TabletopARSession(
       canvasRef.current,
@@ -83,26 +72,35 @@ export function CoffeeAR({
     };
     // Re-run only when permissionGranted or retry attempt changes; product switching keeps the session alive
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [permissionGranted, attempt]);
+  }, [permissionGranted, attempt, native]);
 
   useEffect(() => {
     session?.setStep(step);
   }, [session, step]);
 
+  const nativeButton = (
+    <button type="button" className="twl-ar-btn-secondary" onClick={() => {
+      session?.dispose();
+      setNative(true);
+    }}>Use device AR viewer</button>
+  );
+
+  if (native && activeProduct) {
+    return <main className="twl-ar-permission-screen"><section className="twl-ar-permission-card">
+      <h1 className="twl-ar-sheet-title">{activeProduct.name}</h1>
+      <ModelViewerStage arMode height={320} item={{
+        name: activeProduct.name, modelGlbPath: activeProduct.modelGlbUrl,
+        modelUsdzPath: activeProduct.modelUsdzUrl, imagePath: activeProduct.imageUrl ?? "",
+        dimensionsCm: activeProduct.dimensionsCm
+      }} />
+      <button className="twl-ar-btn-secondary" onClick={onExit}>Back to product</button>
+    </section></main>;
+  }
+
   if (!permissionGranted) {
-    return (
-      <CameraPermissionView
-        productName={activeProduct?.name ?? "Coffee"}
-        requesting={requesting}
-        error={cameraError}
-        errorKind={cameraErrorKind}
-        onEnableCamera={() => void handleEnableCamera()}
-        onExit={() => {
-          stopPreflightCamera();
-          onExit();
-        }}
-      />
-    );
+    return <CameraPermissionView productName={activeProduct?.name ?? "Coffee"}
+      onEnableCamera={() => setPermissionGranted(true)} onExit={onExit}
+      alternative={nativeButton} />;
   }
 
   const failed =
@@ -114,7 +112,6 @@ export function CoffeeAR({
 
   const handleExit = () => {
     session?.dispose();
-    stopPreflightCamera();
     onExit();
   };
 
@@ -207,23 +204,7 @@ export function CoffeeAR({
             {scanMessages[snapshot.scanState]}
           </h2>
           <p className="twl-ar-sheet-copy">{snapshot.error}</p>
-          {(snapshot.errorKind === "denied" ||
-            snapshot.errorKind === "camera") && (
-            <button
-              type="button"
-              className="twl-ar-btn-secondary"
-              onClick={() => {
-                session?.dispose();
-                setCameraError(
-                  snapshot.error,
-                  snapshot.errorKind === "denied" ? "denied" : "initialization"
-                );
-                setPermissionGranted(false);
-              }}
-            >
-              Camera Permission Help
-            </button>
-          )}
+          {nativeButton}
           {snapshot.scanState !== "UNSUPPORTED" && (
             <button
               type="button"
@@ -277,7 +258,6 @@ export function CoffeeAR({
           onAddToOrder={() => {
             const picked = snapshot.selectedProductId;
             session?.dispose();
-            stopPreflightCamera();
             onAddToOrder(picked);
           }}
         />
@@ -296,33 +276,12 @@ export function CoffeeAR({
           >
             {tabletopReady ? "Choose your coffee →" : "Scanning tabletop…"}
           </button>
+          {nativeButton}
         </footer>
       )}
 
-      {import.meta.env.DEV &&
-        new URLSearchParams(location.search).has("arDebug") && (
-          <pre
-            style={{
-              position: "absolute",
-              left: 8,
-              top: 90,
-              background: "rgba(0,0,0,0.7)",
-              color: "#d8f5d0",
-              fontSize: 10,
-              padding: 8,
-              borderRadius: 8,
-              pointerEvents: "none",
-              maxWidth: "85vw",
-              overflow: "auto"
-            }}
-          >
-            {JSON.stringify(
-              { engine: `engine-binary ${AR_ENGINE_VERSION}`, ...snapshot },
-              null,
-              2
-            )}
-          </pre>
-        )}
+      {debug && session && <pre className="twl-ar-debug">{Object.entries(session.diagnostics())
+        .map(([key, value]) => `${key}: ${value}`).join("\n")}</pre>}
     </main>
   );
 }

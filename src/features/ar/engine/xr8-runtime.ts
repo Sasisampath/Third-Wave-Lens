@@ -1,5 +1,4 @@
 import * as THREE from "three";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { TabletopPlacementController } from "./placement-controller.ts";
 import { TabletopReticle } from "./reticle.ts";
 import { TABLETOP_AIM, TabletopPlacement } from "./tabletop-placement.ts";
@@ -101,7 +100,35 @@ export class TabletopARSession {
   private streams = new Set<MediaStream>();
   private trackListeners = new Map<MediaStreamTrack, () => void>();
   private sceneLights: THREE.Light[] = [];
-  private envRenderTarget: THREE.WebGLRenderTarget | null = null;
+  private video: HTMLVideoElement | null = null;
+  private updates = 0;
+  private poses = 0;
+  private phase = "loading runtime";
+  private exception = "";
+
+  // Only local, non-identifying counters are displayed by the opt-in diagnostics.
+  diagnostics() {
+    const v = this.video;
+    const track = [...this.streams][0]?.getVideoTracks()[0];
+    return {
+      phase: this.phase, camera: this.snapshot.cameraStatus,
+      track: track ? track.readyState + (track.muted ? " (muted)" : "") : "—",
+      video: v ? `${v.videoWidth}×${v.videoHeight}, ready ${v.readyState}, ${v.currentTime.toFixed(2)}s` : "waiting",
+      decodedFrames: v?.getVideoPlaybackQuality?.().totalVideoFrames ?? "unavailable",
+      updates: this.updates, realityUpdates: this.poses,
+      tracking: this.snapshot.trackingStatus + " " + this.snapshot.trackingReason,
+      buffer: `${this.canvas.width}×${this.canvas.height}`,
+      viewport: `${this.canvas.clientWidth}×${this.canvas.clientHeight}`,
+      error: this.exception || this.snapshot.error || "—"
+    };
+  }
+
+  private recordException(error: unknown) {
+    // Keep arbitrary exception text, URLs, stream/device IDs and stacks off the overlay.
+    this.exception = error instanceof Error &&
+      ["Error", "TypeError", "RangeError", "NotAllowedError", "NotReadableError", "SecurityError"].includes(error.name)
+      ? error.name : "XR8 exception";
+  }
 
   constructor(
     private readonly canvas: HTMLCanvasElement,
@@ -285,7 +312,7 @@ export class TabletopARSession {
   }
 
   private resize = (): void => {
-    const bounds = this.canvas.getBoundingClientRect();
+    const bounds = (this.canvas.parentElement ?? this.canvas).getBoundingClientRect();
     const scale = Math.min(window.devicePixelRatio || 1, 1.5);
     const width = Math.max(1, Math.round(bounds.width * scale));
     const height = Math.max(1, Math.round(bounds.height * scale));
@@ -393,9 +420,11 @@ export class TabletopARSession {
         return;
       }
 
+      this.phase = "initialize";
       await this.xr.initialize();
       if (!this.live()) return;
 
+      this.phase = "load SLAM";
       await this.xr.loadChunk("slam");
       if (!this.live()) return;
 
@@ -425,6 +454,7 @@ export class TabletopARSession {
           onCameraStatusChange: (event) => this.onCamera(event),
           onUpdate: (event) => this.onFrame(event.processCpuResult?.reality),
           onException: (error) => {
+            this.recordException(error);
             const name = error instanceof Error ? error.name : String(error);
             const denied = /notallowed|permission|denied/i.test(name);
             this.fail(
@@ -439,18 +469,19 @@ export class TabletopARSession {
 
       this.resize();
       this.resizeObserver = new ResizeObserver(this.resize);
-      this.resizeObserver.observe(this.canvas);
+      this.resizeObserver.observe(this.canvas.parentElement ?? this.canvas);
       window.addEventListener("resize", this.resize);
       window.addEventListener("orientationchange", this.orientationChanged);
       document.addEventListener("visibilitychange", this.visibilityChanged);
       window.addEventListener("pagehide", this.pageHide);
       this.canvas.addEventListener("webglcontextlost", this.contextLost);
 
+      this.phase = "open rear camera";
       await this.xr.run({
         canvas: this.canvas,
         cameraConfig: { direction: this.xr.XrConfig.camera().BACK },
         allowedDevices,
-        glContextConfig: { alpha: false, antialias: true }
+        glContextConfig: { alpha: false, antialias: false }
       });
 
       if (!this.live()) return;
@@ -472,6 +503,7 @@ export class TabletopARSession {
       }, 500);
     } catch (error) {
       if (this.live()) {
+        this.recordException(error);
         this.fail(
           error instanceof Error && /loaded|connection/.test(error.message)
             ? error.message
@@ -488,6 +520,7 @@ export class TabletopARSession {
       return;
     }
 
+    if (event.video) this.video = event.video;
     if (event.stream) {
       this.streams.add(event.stream);
       for (const track of event.stream.getVideoTracks()) {
@@ -522,19 +555,10 @@ export class TabletopARSession {
     if (!this.live() || !this.xr) return;
     this.xrScene = this.xr.Threejs.xrScene();
 
-    // Warm café ambient + directional studio lighting + RoomEnvironment reflections for glass BLEND materials
-    if (this.xrScene.renderer && typeof THREE.PMREMGenerator === "function") {
-      try {
-        const pmrem = new THREE.PMREMGenerator(this.xrScene.renderer);
-        const room = new RoomEnvironment();
-        this.envRenderTarget = pmrem.fromScene(room, 0.04);
-        this.xrScene.scene.environment = this.envRenderTarget.texture;
-        room.dispose();
-        pmrem.dispose();
-      } catch {
-        // Optional in test stub renderers without WebGL context
-      }
-    }
+    // GlTextureRenderer draws the camera first into the shared framebuffer.
+    this.xrScene.scene.background = null;
+    this.xrScene.renderer.autoClear = false;
+    this.phase = "camera pipeline started";
     const hemi = new THREE.HemisphereLight(0xfff7ec, 0x6b5241, 1.35);
     const key = new THREE.DirectionalLight(0xfff1dc, 1.45);
     key.position.set(1.2, 2.4, 1.4);
@@ -563,6 +587,8 @@ export class TabletopARSession {
   }
 
   private onFrame(reality?: Reality): void {
+    this.updates++;
+    if (reality) this.poses++;
     if (!this.live() || !reality || !this.xrScene || this.snapshot.paused) {
       return;
     }
@@ -705,8 +731,7 @@ export class TabletopARSession {
     if (this.xrScene) {
       this.xrScene.scene.environment = null;
     }
-    this.envRenderTarget?.dispose();
-    this.envRenderTarget = null;
+    this.video = null;
 
     this.xrScene?.renderer.dispose();
     this.xrScene = null;

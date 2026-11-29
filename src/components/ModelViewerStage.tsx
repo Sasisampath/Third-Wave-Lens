@@ -3,7 +3,7 @@ import "@google/model-viewer";
 import type { MenuItem } from "../../shared/types.ts";
 
 interface ModelViewerStageProps {
-  item: MenuItem;
+  item: Pick<MenuItem, "name" | "modelGlbPath" | "modelUsdzPath" | "imagePath" | "dimensionsCm">;
   arMode?: boolean;
   height?: number;
 }
@@ -46,7 +46,7 @@ export function ModelViewerStage({
           poster={item.imagePath}
           alt={`3D model of ${item.name}`}
           ar={arMode}
-          ar-modes="webxr scene-viewer quick-look"
+          ar-modes="scene-viewer quick-look"
           ar-scale="fixed"
           camera-controls
           auto-rotate

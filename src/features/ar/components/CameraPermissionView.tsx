@@ -1,23 +1,19 @@
-import type { CameraErrorKind } from "../hooks/useCameraPermission.ts";
+import type { ReactNode } from "react";
 
 interface CameraPermissionViewProps {
   productName: string;
-  requesting: boolean;
-  error: string | null;
-  errorKind: CameraErrorKind | null;
+  alternative: ReactNode;
   onEnableCamera: () => void;
   onExit: () => void;
 }
 
 export function CameraPermissionView({
   productName,
-  requesting,
-  error,
-  errorKind,
+  alternative,
   onEnableCamera,
   onExit
 }: CameraPermissionViewProps) {
-  const isUnsupported = errorKind === "unsupported" || errorKind === "insecure";
+
 
   return (
     <main className="twl-ar-permission-screen" aria-label="Camera Permission">
@@ -54,37 +50,10 @@ export function CameraPermissionView({
           stays on your device and is never recorded or uploaded.
         </p>
 
-        {error && (
-          <div
-            role="alert"
-            style={{
-              background: "#fdecec",
-              color: "#8f2424",
-              border: "1px solid #f4c7c7",
-              borderRadius: 14,
-              padding: "12px 14px",
-              fontSize: "0.84rem",
-              lineHeight: 1.45
-            }}
-          >
-            {error}
-          </div>
-        )}
-
-        {!isUnsupported && (
-          <button
-            type="button"
-            className="twl-ar-btn-copper"
-            disabled={requesting}
-            onClick={onEnableCamera}
-          >
-            {requesting
-              ? "Requesting Camera..."
-              : error
-                ? "Try Camera Again"
-                : "Enable Camera"}
-          </button>
-        )}
+        <button type="button" className="twl-ar-btn-copper" onClick={onEnableCamera}>
+          Enable Camera
+        </button>
+        {alternative}
 
         <button
           type="button"

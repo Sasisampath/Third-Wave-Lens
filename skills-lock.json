@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "skills": {
+    "cloud-run-basics": {
+      "source": "google/skills",
+      "commit": "10c799ee69bcdb10b82836403d1531bfcc3d9d24",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/cloud-run-basics/SKILL.md",
+      "computedHash": "83f13114e493276c91dae5462494c1334f0a2456a049aebd0c5ff0be93898fac"
+    },
+    "cloud-sql-basics": {
+      "source": "google/skills",
+      "commit": "10c799ee69bcdb10b82836403d1531bfcc3d9d24",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/cloud-sql-basics/SKILL.md",
+      "computedHash": "d7d13c246ad0aeca180941ffa84b43ae63360cc7a0553b98fc703e0e89e3a96e"
+    },
+    "gcloud": {
+      "source": "google/skills",
+      "commit": "10c799ee69bcdb10b82836403d1531bfcc3d9d24",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gcloud/SKILL.md",
+      "computedHash": "ad29fb77d1e07f1401bfab1c023d016915d09b2b1fd37c2a9d7c92c6d732e55c"
+    },
+    "gemini-api": {
+      "source": "google/skills",
+      "commit": "10c799ee69bcdb10b82836403d1531bfcc3d9d24",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gemini-api/SKILL.md",
+      "computedHash": "56789692d566b9fc75b6e8dd09ece8e53f03a74299cd25d6d264ecd5830b0ef3"
+    },
+    "google-cloud-recipe-auth": {
+      "source": "google/skills",
+      "commit": "10c799ee69bcdb10b82836403d1531bfcc3d9d24",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-recipe-auth/SKILL.md",
+      "computedHash": "94acd63daaf5c8de5304b1b7425bef82f9dab536798e28faf038e298b031a0d0"
+    },
+    "google-cloud-recipe-onboarding": {
+      "source": "google/skills",
+      "commit": "10c799ee69bcdb10b82836403d1531bfcc3d9d24",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-recipe-onboarding/SKILL.md",
+      "computedHash": "9f869cfe42fe8a554f9d9a671b003be71138d672e6ed6dbe200a495ce312ea55"
+    }
+  }
+}

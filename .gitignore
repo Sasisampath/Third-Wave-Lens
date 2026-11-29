@@ -1,0 +1,23 @@
+# Dependencies & builds
+node_modules/
+dist/
+coverage/
+
+# Environment & secrets (NEVER commit credentials)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*service-account*.json
+credentials*.json
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*

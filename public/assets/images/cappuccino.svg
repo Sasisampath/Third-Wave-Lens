@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none">
+  <defs>
+    <linearGradient id="bgCap" x1="0" y1="0" x2="400" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7EFE4"/>
+      <stop offset="100%" stop-color="#EAD8C0"/>
+    </linearGradient>
+    <linearGradient id="cupCap" x1="120" y1="120" x2="280" y2="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#E6DDD2"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="320" rx="28" fill="url(#bgCap)"/>
+  <ellipse cx="200" cy="252" rx="112" ry="20" fill="#D5C1AA"/>
+  <ellipse cx="200" cy="246" rx="98" ry="15" fill="#FBF7F2"/>
+  <path d="M126 128h148l-14 82c-5 24-27 38-60 38s-55-14-60-38l-14-82z" fill="url(#cupCap)" stroke="#D4C2AE" stroke-width="2"/>
+  <path d="M270 144c22 0 32 14 28 32-4 18-18 28-38 28" stroke="#FBF7F2" stroke-width="11" stroke-linecap="round"/>
+  <ellipse cx="200" cy="128" rx="74" ry="20" fill="#B87344"/>
+  <ellipse cx="200" cy="128" rx="64" ry="15" fill="#F8EFE4"/>
+  <path d="M200 120c-12-8-24 2-16 12 6 8 16 14 16 14s10-6 16-14c8-10-4-20-16-12z" fill="#9E572C"/>
+  <path d="M174 88c-4-12 6-18 2-30M202 82c-4-12 6-18 2-30M228 88c-4-12 6-18 2-30" stroke="#A66B43" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+</svg>

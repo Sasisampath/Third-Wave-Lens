@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none">
+  <defs>
+    <linearGradient id="bgIce" x1="0" y1="0" x2="400" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2ECE4"/>
+      <stop offset="100%" stop-color="#DFCEBA"/>
+    </linearGradient>
+    <linearGradient id="latteLiquid" x1="200" y1="90" x2="200" y2="265" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6B3D22"/>
+      <stop offset="42%" stop-color="#C68E5E"/>
+      <stop offset="100%" stop-color="#F5EAD9"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="320" rx="28" fill="url(#bgIce)"/>
+  <ellipse cx="200" cy="272" rx="76" ry="12" fill="#C9B39B"/>
+  <path d="M142 84h116l-14 176c-1 10-12 16-44 16s-43-6-44-16L142 84z" fill="url(#latteLiquid)" stroke="#FFFDF9" stroke-width="4" opacity="0.96"/>
+  <rect x="164" y="102" width="26" height="26" rx="5" transform="rotate(14 164 102)" fill="#FFFDF9" fill-opacity="0.6"/>
+  <rect x="206" y="110" width="24" height="24" rx="5" transform="rotate(-12 206 110)" fill="#FFFDF9" fill-opacity="0.55"/>
+  <rect x="182" y="140" width="22" height="22" rx="5" transform="rotate(8 182 140)" fill="#FFFDF9" fill-opacity="0.45"/>
+  <path d="M220 46l-18 148" stroke="#2D221B" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="200" cy="84" rx="58" ry="11" fill="#E8D8C3" fill-opacity="0.45" stroke="#FFFDF9" stroke-width="2"/>
+</svg>

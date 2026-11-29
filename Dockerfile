@@ -12,6 +12,7 @@ RUN npm ci
 
 # Copy source and build both Vite client (dist/client) and TypeScript server (dist/server)
 COPY tsconfig.json tsconfig.server.json vite.config.ts index.html ./
+COPY scripts ./scripts
 COPY shared ./shared
 COPY server ./server
 COPY src ./src

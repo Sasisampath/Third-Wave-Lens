@@ -1,4 +1,5 @@
 import { loadConfig } from "./config/env.js";
+import { runMigrations } from "./db/migrate.js";
 import { PostgresDatabase } from "./db/pool.js";
 import { CafeRepository } from "./db/repository.js";
 import { GeminiBaristaService } from "./services/geminiBarista.js";
@@ -9,6 +10,19 @@ async function startServer(): Promise<void> {
   const db = new PostgresDatabase(config);
   const repo = new CafeRepository(db);
   const barista = new GeminiBaristaService(config);
+
+  if (config.runMigrationsOnStartup && db.getMode() !== "unconfigured") {
+    try {
+      const applied = await runMigrations(db);
+      console.log(
+        applied.length > 0
+          ? `Startup migrations applied: ${applied.join(", ")}`
+          : "Startup migrations: schema already up to date."
+      );
+    } catch (err) {
+      console.error("Startup migration warning (continuing server boot):", err);
+    }
+  }
 
   const app = createApp({ config, db, repo, barista });
 

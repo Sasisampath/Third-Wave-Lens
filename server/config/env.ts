@@ -11,6 +11,7 @@ export interface AppConfig {
   dbPassword?: string;
   dbIamAuth: boolean;
   dbPoolMax: number;
+  runMigrationsOnStartup: boolean;
   googleCloudProject: string;
   googleCloudLocation: string;
   googleGenAiUseEnterprise: boolean;
@@ -37,6 +38,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     dbPassword: env.DB_PASSWORD || undefined,
     dbIamAuth: env.DB_IAM_AUTH === "true",
     dbPoolMax,
+    runMigrationsOnStartup: env.RUN_MIGRATIONS_ON_STARTUP === "true",
     googleCloudProject: env.GOOGLE_CLOUD_PROJECT?.trim() || "third-wave-lens",
     googleCloudLocation: env.GOOGLE_CLOUD_LOCATION?.trim() || "global",
     googleGenAiUseEnterprise: env.GOOGLE_GENAI_USE_ENTERPRISE !== "false",

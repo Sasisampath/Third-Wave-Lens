@@ -1,5 +1,7 @@
 node_modules
 dist
+public/vendor
+*-test-results.json
 .git
 .env
 .env.*

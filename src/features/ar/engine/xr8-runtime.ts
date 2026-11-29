@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { TabletopPlacementController } from "./placement-controller.ts";
 import { TabletopReticle } from "./reticle.ts";
 import { TABLETOP_AIM, TabletopPlacement } from "./tabletop-placement.ts";
@@ -100,6 +101,7 @@ export class TabletopARSession {
   private streams = new Set<MediaStream>();
   private trackListeners = new Map<MediaStreamTrack, () => void>();
   private sceneLights: THREE.Light[] = [];
+  private envRenderTarget: THREE.WebGLRenderTarget | null = null;
 
   constructor(
     private readonly canvas: HTMLCanvasElement,
@@ -520,7 +522,19 @@ export class TabletopARSession {
     if (!this.live() || !this.xr) return;
     this.xrScene = this.xr.Threejs.xrScene();
 
-    // Warm café ambient + directional studio lighting for PBR porcelain, glass & pastry
+    // Warm café ambient + directional studio lighting + RoomEnvironment reflections for glass BLEND materials
+    if (this.xrScene.renderer && typeof THREE.PMREMGenerator === "function") {
+      try {
+        const pmrem = new THREE.PMREMGenerator(this.xrScene.renderer);
+        const room = new RoomEnvironment();
+        this.envRenderTarget = pmrem.fromScene(room, 0.04);
+        this.xrScene.scene.environment = this.envRenderTarget.texture;
+        room.dispose();
+        pmrem.dispose();
+      } catch {
+        // Optional in test stub renderers without WebGL context
+      }
+    }
     const hemi = new THREE.HemisphereLight(0xfff7ec, 0x6b5241, 1.35);
     const key = new THREE.DirectionalLight(0xfff1dc, 1.45);
     key.position.set(1.2, 2.4, 1.4);
@@ -688,6 +702,11 @@ export class TabletopARSession {
       light.dispose?.();
     }
     this.sceneLights = [];
+    if (this.xrScene) {
+      this.xrScene.scene.environment = null;
+    }
+    this.envRenderTarget?.dispose();
+    this.envRenderTarget = null;
 
     this.xrScene?.renderer.dispose();
     this.xrScene = null;

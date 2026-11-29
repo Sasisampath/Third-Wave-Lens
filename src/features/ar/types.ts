@@ -1,7 +1,7 @@
 import type * as THREE from "three";
 import type { CoffeeModelId } from "./models/procedural-coffee.ts";
 
-export type ARProductId = CoffeeModelId;
+export type ARProductId = CoffeeModelId | "americano" | "hot-chocolate" | "lemon-iced-tea" | "iced-matcha-latte" | "cheesecake";
 
 export interface ARProductInfo {
   id: ARProductId;

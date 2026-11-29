@@ -1,0 +1,439 @@
+{
+  "project": "Third Wave Lens",
+  "description": "Procedural AR-ready product models. Integration handoff for the Three.js / 8th Wall app.",
+  "generatedAt": "2026-11-29T06:30:05.686Z",
+  "generator": "three.js r187 procedural build (source/build.html)",
+  "conventions": {
+    "units": "metres",
+    "upAxis": "+Y",
+    "lowestPointY": 0,
+    "origin": "centre of the horizontal bounding box, on the tabletop plane",
+    "dimensions": "width = X, height = Y, depth = Z; approximate",
+    "transparency": "glTF alphaMode BLEND; no transmission",
+    "loader": "three.js GLTFLoader, no Draco/KTX2/meshopt decoders required"
+  },
+  "products": [
+    {
+      "cycle": 1,
+      "slug": "americano",
+      "name": "Americano",
+      "glb": "models/americano.glb",
+      "usdz": "usdz/americano.usdz",
+      "preview": "previews/americano.png",
+      "dimensionsM": {
+        "width": 0.124,
+        "height": 0.0892,
+        "depth": 0.0902
+      },
+      "dimensionsCm": {
+        "width": 12.4,
+        "height": 8.9,
+        "depth": 9
+      },
+      "dimensionsAreApproximate": true,
+      "briefEstimateCm": "12 \u00d7 9 \u00d7 9",
+      "fileSizeBytes": {
+        "glb": 292236,
+        "usdz": 694771
+      },
+      "triangleCount": 10712,
+      "meshes": 4,
+      "materials": 3,
+      "embeddedTextures": 2,
+      "gltfExtensionsUsed": [],
+      "sourceReference": {
+        "file": "references/americano.webp",
+        "screenshotCaptured": "11.40.33 AM",
+        "note": "Capture time is as stated in the brief; the photo was matched to the product by its content."
+      },
+      "sourceScript": "source/products/hot-drinks.js",
+      "validation": {
+        "glb": {
+          "tool": "gltf-validator 2.0.0-dev.3.10",
+          "errors": 0,
+          "warnings": 0,
+          "infos": 0,
+          "hints": 0,
+          "messages": []
+        },
+        "usdz": {
+          "tool": "usdchecker --arkit",
+          "passed": true,
+          "output": [
+            "Validation Result with no explicit variants set",
+            "Success!",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Xform;MaterialBindingAPI' type and apischemas.",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Xform' type and apischemas.",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Xform' type and apischemas.",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Xform;MaterialBindingAPI' type and apischemas.",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Mesh' type and apischemas."
+          ]
+        }
+      },
+      "knownLimitations": [
+        "Dimensions are approximate estimates from the brief and the reference photo, not verified measurements.",
+        "Glass uses alpha blending (glTF alphaMode BLEND) rather than KHR_materials_transmission, so it does not refract; this keeps it correct over a camera feed and cheap on mobile.",
+        "Blended meshes do not write depth; keep three.js default transparent sorting and do not force depthWrite on.",
+        "Liquid is opaque. Ice below the surface is painted into the liquid texture; only the ice at the surface is geometry.",
+        "Glass rim/base density is stored as vertex-colour alpha (COLOR_0). A runtime that ignores vertex colours will show uniformly faint glass.",
+        "Glass is a faint mirror-like blend material and needs an environment map (scene.environment or 8th Wall realtime reflections); without one it renders as a dull grey film.",
+        "Origin is the centre of the bounding box including the handle, so the cup axis sits about 1.5 cm off-origin.",
+        "USDZ is a simplified variant: uniform glass opacity (no vertex alpha) and no ior/clearcoat extensions."
+      ]
+    },
+    {
+      "cycle": 2,
+      "slug": "iced-latte",
+      "name": "Iced Latte",
+      "glb": "models/iced-latte.glb",
+      "usdz": "usdz/iced-latte.usdz",
+      "preview": "previews/iced-latte.png",
+      "dimensionsM": {
+        "width": 0.0796,
+        "height": 0.1608,
+        "depth": 0.0796
+      },
+      "dimensionsCm": {
+        "width": 8,
+        "height": 16.1,
+        "depth": 8
+      },
+      "dimensionsAreApproximate": true,
+      "briefEstimateCm": "8 \u00d7 8 \u00d7 16",
+      "fileSizeBytes": {
+        "glb": 301896,
+        "usdz": 733308
+      },
+      "triangleCount": 10812,
+      "meshes": 4,
+      "materials": 4,
+      "embeddedTextures": 2,
+      "gltfExtensionsUsed": [
+        "KHR_materials_ior"
+      ],
+      "sourceReference": {
+        "file": "references/iced-latte.webp",
+        "screenshotCaptured": "11.40.05 AM",
+        "note": "Capture time is as stated in the brief; the photo was matched to the product by its content."
+      },
+      "sourceScript": "source/products/cold-drinks.js",
+      "validation": {
+        "glb": {
+          "tool": "gltf-validator 2.0.0-dev.3.10",
+          "errors": 0,
+          "warnings": 0,
+          "infos": 0,
+          "hints": 0,
+          "messages": []
+        },
+        "usdz": {
+          "tool": "usdchecker --arkit",
+          "passed": true,
+          "output": [
+            "Validation Result with no explicit variants set",
+            "Success!",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Xform' type and apischemas.",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Xform' type and apischemas.",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Mesh' type and apischemas.",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Xform;MaterialBindingAPI' type and apischemas.",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Xform;MaterialBindingAPI' type and apischemas."
+          ]
+        }
+      },
+      "knownLimitations": [
+        "Dimensions are approximate estimates from the brief and the reference photo, not verified measurements.",
+        "Glass uses alpha blending (glTF alphaMode BLEND) rather than KHR_materials_transmission, so it does not refract; this keeps it correct over a camera feed and cheap on mobile.",
+        "Blended meshes do not write depth; keep three.js default transparent sorting and do not force depthWrite on.",
+        "Liquid is opaque. Ice below the surface is painted into the liquid texture; only the ice at the surface is geometry.",
+        "Glass rim/base density is stored as vertex-colour alpha (COLOR_0). A runtime that ignores vertex colours will show uniformly faint glass.",
+        "Glass is a faint mirror-like blend material and needs an environment map (scene.environment or 8th Wall realtime reflections); without one it renders as a dull grey film.",
+        "The faceted lower section of the reference glass is simplified to a smooth taper.",
+        "USDZ is a simplified variant: uniform glass opacity (no vertex alpha) and no ior/clearcoat extensions."
+      ]
+    },
+    {
+      "cycle": 3,
+      "slug": "hot-chocolate",
+      "name": "Hot Chocolate",
+      "glb": "models/hot-chocolate.glb",
+      "usdz": "usdz/hot-chocolate.usdz",
+      "preview": "previews/hot-chocolate.png",
+      "dimensionsM": {
+        "width": 0.1293,
+        "height": 0.1095,
+        "depth": 0.0856
+      },
+      "dimensionsCm": {
+        "width": 12.9,
+        "height": 10.9,
+        "depth": 8.6
+      },
+      "dimensionsAreApproximate": true,
+      "briefEstimateCm": "12 \u00d7 9 \u00d7 11",
+      "fileSizeBytes": {
+        "glb": 294204,
+        "usdz": 696260
+      },
+      "triangleCount": 10712,
+      "meshes": 4,
+      "materials": 3,
+      "embeddedTextures": 2,
+      "gltfExtensionsUsed": [],
+      "sourceReference": {
+        "file": "references/hot-chocolate.webp",
+        "screenshotCaptured": "11.23.38 AM",
+        "note": "Capture time is as stated in the brief; the photo was matched to the product by its content."
+      },
+      "sourceScript": "source/products/hot-drinks.js",
+      "validation": {
+        "glb": {
+          "tool": "gltf-validator 2.0.0-dev.3.10",
+          "errors": 0,
+          "warnings": 0,
+          "infos": 0,
+          "hints": 0,
+          "messages": []
+        },
+        "usdz": {
+          "tool": "usdchecker --arkit",
+          "passed": true,
+          "output": [
+            "Validation Result with no explicit variants set",
+            "Success!",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Xform;MaterialBindingAPI' type and apischemas.",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Xform' type and apischemas.",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Xform' type and apischemas.",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Mesh' type and apischemas.",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Mesh' type and apischemas.",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Mesh' type and apischemas."
+          ]
+        }
+      },
+      "knownLimitations": [
+        "Dimensions are approximate estimates from the brief and the reference photo, not verified measurements.",
+        "Glass uses alpha blending (glTF alphaMode BLEND) rather than KHR_materials_transmission, so it does not refract; this keeps it correct over a camera feed and cheap on mobile.",
+        "Blended meshes do not write depth; keep three.js default transparent sorting and do not force depthWrite on.",
+        "Liquid is opaque. Ice below the surface is painted into the liquid texture; only the ice at the surface is geometry.",
+        "Glass rim/base density is stored as vertex-colour alpha (COLOR_0). A runtime that ignores vertex colours will show uniformly faint glass.",
+        "Glass is a faint mirror-like blend material and needs an environment map (scene.environment or 8th Wall realtime reflections); without one it renders as a dull grey film.",
+        "Origin is the centre of the bounding box including the handle, so the mug axis sits about 2 cm off-origin.",
+        "USDZ is a simplified variant: uniform glass opacity (no vertex alpha) and no ior/clearcoat extensions."
+      ]
+    },
+    {
+      "cycle": 4,
+      "slug": "lemon-iced-tea",
+      "name": "Lemon Iced Tea",
+      "glb": "models/lemon-iced-tea.glb",
+      "usdz": "usdz/lemon-iced-tea.usdz",
+      "preview": "previews/lemon-iced-tea.png",
+      "dimensionsM": {
+        "width": 0.0769,
+        "height": 0.1595,
+        "depth": 0.0769
+      },
+      "dimensionsCm": {
+        "width": 7.7,
+        "height": 16,
+        "depth": 7.7
+      },
+      "dimensionsAreApproximate": true,
+      "briefEstimateCm": "8 \u00d7 8 \u00d7 16 including garnish",
+      "fileSizeBytes": {
+        "glb": 408908,
+        "usdz": 965605
+      },
+      "triangleCount": 13620,
+      "meshes": 10,
+      "materials": 9,
+      "embeddedTextures": 5,
+      "gltfExtensionsUsed": [
+        "KHR_materials_ior"
+      ],
+      "sourceReference": {
+        "file": "references/lemon-iced-tea.webp",
+        "screenshotCaptured": "11.39.31 AM",
+        "note": "Capture time is as stated in the brief; the photo was matched to the product by its content."
+      },
+      "sourceScript": "source/products/cold-drinks.js",
+      "validation": {
+        "glb": {
+          "tool": "gltf-validator 2.0.0-dev.3.10",
+          "errors": 0,
+          "warnings": 0,
+          "infos": 0,
+          "hints": 0,
+          "messages": []
+        },
+        "usdz": {
+          "tool": "usdchecker --arkit",
+          "passed": true,
+          "output": [
+            "Validation Result with no explicit variants set",
+            "Success!",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Xform' type and apischemas.",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Xform;MaterialBindingAPI' type and apischemas.",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Xform' type and apischemas.",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Mesh' type and apischemas.",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Mesh' type and apischemas.",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Mesh' type and apischemas.",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Mesh' type and apischemas.",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Mesh' type and apischemas."
+          ]
+        }
+      },
+      "knownLimitations": [
+        "Dimensions are approximate estimates from the brief and the reference photo, not verified measurements.",
+        "Glass uses alpha blending (glTF alphaMode BLEND) rather than KHR_materials_transmission, so it does not refract; this keeps it correct over a camera feed and cheap on mobile.",
+        "Blended meshes do not write depth; keep three.js default transparent sorting and do not force depthWrite on.",
+        "Liquid is opaque. Ice below the surface is painted into the liquid texture; only the ice at the surface is geometry.",
+        "Glass rim/base density is stored as vertex-colour alpha (COLOR_0). A runtime that ignores vertex colours will show uniformly faint glass.",
+        "Glass is a faint mirror-like blend material and needs an environment map (scene.environment or 8th Wall realtime reflections); without one it renders as a dull grey film.",
+        "Condensation is a droplet alpha texture on a thin shell, not geometry.",
+        "Mint leaves are double-sided single-layer meshes.",
+        "USDZ is a simplified variant: uniform glass opacity (no vertex alpha) and no ior/clearcoat extensions."
+      ]
+    },
+    {
+      "cycle": 5,
+      "slug": "iced-matcha-latte",
+      "name": "Iced Matcha Latte",
+      "glb": "models/iced-matcha-latte.glb",
+      "usdz": "usdz/iced-matcha-latte.usdz",
+      "preview": "previews/iced-matcha-latte.png",
+      "dimensionsM": {
+        "width": 0.0764,
+        "height": 0.147,
+        "depth": 0.0764
+      },
+      "dimensionsCm": {
+        "width": 7.6,
+        "height": 14.7,
+        "depth": 7.6
+      },
+      "dimensionsAreApproximate": true,
+      "briefEstimateCm": "8 \u00d7 8 \u00d7 15",
+      "fileSizeBytes": {
+        "glb": 311876,
+        "usdz": 760919
+      },
+      "triangleCount": 11260,
+      "meshes": 4,
+      "materials": 4,
+      "embeddedTextures": 2,
+      "gltfExtensionsUsed": [
+        "KHR_materials_ior"
+      ],
+      "sourceReference": {
+        "file": "references/iced-matcha-latte.webp",
+        "screenshotCaptured": "11.38.54 AM",
+        "note": "Capture time is as stated in the brief; the photo was matched to the product by its content."
+      },
+      "sourceScript": "source/products/cold-drinks.js",
+      "validation": {
+        "glb": {
+          "tool": "gltf-validator 2.0.0-dev.3.10",
+          "errors": 0,
+          "warnings": 0,
+          "infos": 0,
+          "hints": 0,
+          "messages": []
+        },
+        "usdz": {
+          "tool": "usdchecker --arkit",
+          "passed": true,
+          "output": [
+            "Validation Result with no explicit variants set",
+            "Success!",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Xform' type and apischemas.",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Xform' type and apischemas.",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Mesh' type and apischemas.",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Mesh' type and apischemas.",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Mesh' type and apischemas."
+          ]
+        }
+      },
+      "knownLimitations": [
+        "Dimensions are approximate estimates from the brief and the reference photo, not verified measurements.",
+        "Glass uses alpha blending (glTF alphaMode BLEND) rather than KHR_materials_transmission, so it does not refract; this keeps it correct over a camera feed and cheap on mobile.",
+        "Blended meshes do not write depth; keep three.js default transparent sorting and do not force depthWrite on.",
+        "Liquid is opaque. Ice below the surface is painted into the liquid texture; only the ice at the surface is geometry.",
+        "Glass rim/base density is stored as vertex-colour alpha (COLOR_0). A runtime that ignores vertex colours will show uniformly faint glass.",
+        "Glass is a faint mirror-like blend material and needs an environment map (scene.environment or 8th Wall realtime reflections); without one it renders as a dull grey film.",
+        "The matcha/milk swirl is a procedural texture on the liquid surface, not volumetric.",
+        "USDZ is a simplified variant: uniform glass opacity (no vertex alpha) and no ior/clearcoat extensions."
+      ]
+    },
+    {
+      "cycle": 6,
+      "slug": "cheesecake",
+      "name": "Cheesecake",
+      "glb": "models/cheesecake.glb",
+      "usdz": "usdz/cheesecake.usdz",
+      "preview": "previews/cheesecake.png",
+      "dimensionsM": {
+        "width": 0.18,
+        "height": 0.0563,
+        "depth": 0.18
+      },
+      "dimensionsCm": {
+        "width": 18,
+        "height": 5.6,
+        "depth": 18
+      },
+      "dimensionsAreApproximate": true,
+      "briefEstimateCm": "plate diameter 18",
+      "fileSizeBytes": {
+        "glb": 294908,
+        "usdz": 666614
+      },
+      "triangleCount": 7640,
+      "meshes": 6,
+      "materials": 4,
+      "embeddedTextures": 4,
+      "gltfExtensionsUsed": [
+        "KHR_materials_clearcoat"
+      ],
+      "sourceReference": {
+        "file": "references/cheesecake.webp",
+        "screenshotCaptured": "11.23.22 AM",
+        "note": "Capture time is as stated in the brief; the photo was matched to the product by its content."
+      },
+      "sourceScript": "source/products/cheesecake.js",
+      "validation": {
+        "glb": {
+          "tool": "gltf-validator 2.0.0-dev.3.10",
+          "errors": 0,
+          "warnings": 4,
+          "infos": 0,
+          "hints": 0,
+          "messages": [
+            "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE: Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+            "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE: Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+            "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE: Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+            "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE: Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations."
+          ]
+        },
+        "usdz": {
+          "tool": "usdchecker --arkit",
+          "passed": true,
+          "output": [
+            "Validation Result with no explicit variants set",
+            "Success!",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Mesh' type and apischemas.",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Xform' type and apischemas.",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Xform' type and apischemas.",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Xform;MaterialBindingAPI' type and apischemas.",
+            "Coding Error: in RegisterBehaviorForPrimTypeId at line 454 of usdShade/connectableAPIBehavior.cpp -- UsdShade Connectable behavior already registered for primTypeId comprised of 'Xform' type and apischemas."
+          ]
+        }
+      },
+      "knownLimitations": [
+        "Dimensions are approximate estimates from the brief and the reference photo, not verified measurements.",
+        "Plate uses KHR_materials_clearcoat for the glaze; runtimes without it show a slightly less glossy plate.",
+        "The gold rim line on the reference plate is not modelled.",
+        "USDZ is a simplified variant: uniform glass opacity (no vertex alpha) and no ior/clearcoat extensions."
+      ]
+    }
+  ]
+}

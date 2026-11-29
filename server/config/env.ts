@@ -17,6 +17,7 @@ export interface AppConfig {
   googleGenAiUseEnterprise: boolean;
   googleApiKey?: string;
   geminiModel: string;
+  skipGemini: boolean;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
@@ -43,6 +44,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     googleCloudLocation: env.GOOGLE_CLOUD_LOCATION?.trim() || "global",
     googleGenAiUseEnterprise: env.GOOGLE_GENAI_USE_ENTERPRISE !== "false",
     googleApiKey: env.GOOGLE_API_KEY?.trim() || undefined,
-    geminiModel: env.GEMINI_MODEL?.trim() || "gemini-4-hydrogen"
+    geminiModel: env.GEMINI_MODEL?.trim() || "gemini-4-hydrogen",
+    skipGemini: env.SKIP_GEMINI === "true"
   };
 }

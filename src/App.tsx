@@ -8,6 +8,7 @@ import type {
   RecommendationResponse
 } from "../shared/types.ts";
 import { api } from "./api/client.ts";
+import { availableProductItems } from "./productAssets.ts";
 import type { ARProductId, ARProductInfo } from "./features/ar/types.ts";
 import { AR_DEMO_PRODUCTS } from "./features/ar/fixtures/demoProducts.ts";
 import { AiBaristaScreen } from "./screens/AiBaristaScreen.tsx";
@@ -52,7 +53,8 @@ function toARProductId(slug: string): ARProductId | null {
   if (
     slug === "cappuccino" ||
     slug === "iced-latte" ||
-    slug === "butter-croissant"
+    slug === "butter-croissant" ||
+    slug === "americano" || slug === "hot-chocolate" || slug === "lemon-iced-tea" || slug === "iced-matcha-latte" || slug === "cheesecake"
   ) {
     return slug;
   }
@@ -114,8 +116,8 @@ export function App() {
   }, []);
 
   const arProducts = useMemo(
-    () => mapMenuToARProducts(menuItems),
-    [menuItems]
+    () => mapMenuToARProducts(selectedItem ? [selectedItem, ...menuItems.filter(i => i.id !== selectedItem.id)] : menuItems),
+    [menuItems, selectedItem]
   );
 
   const openMenu = async () => {
@@ -124,7 +126,7 @@ export function App() {
     setScreen("menu");
     try {
       const data = await api.getMenu();
-      setMenuItems(data.items);
+      setMenuItems(await availableProductItems(data.items));
     } catch (err) {
       setErrorMsg(
         err instanceof Error ? err.message : "Unable to load menu from Cloud SQL."
@@ -140,7 +142,8 @@ export function App() {
     setLoadingAi(true);
     try {
       const result = await api.getRecommendations(nextPrefs);
-      setRecommendationData(result);
+      const readyItems = await availableProductItems(result.recommendations.map(r => r.menuItem));
+      setRecommendationData({ ...result, recommendations: result.recommendations.flatMap(r => { const item = readyItems.find(i => i.id === r.menuItem.id); return item ? [{ ...r, menuItem: item }] : []; }) });
       setScreen("recommendations");
     } catch (err) {
       setErrorMsg(
@@ -273,12 +276,12 @@ export function App() {
             onClick={() => setScreen("welcome")}
           >
             <img
-              src="/assets/branding/third-wave-lens-mark.svg"
-              alt="Third Wave Lens"
+              src="/assets/branding/third-wave-coffee.png"
+              alt="Third Wave Coffee"
             />
             <div>
               <div className="brand-title">Third Wave Lens</div>
-              <div className="brand-sub">Discover · Experience</div>
+              <div className="brand-sub">Powered by Google Cloud</div>
             </div>
           </button>
 
@@ -325,6 +328,7 @@ export function App() {
             isLoading={loadingMenu}
             error={errorMsg}
             onSelectProduct={handleSelectProduct}
+            onViewAr={(item) => { setSelectedItem(item); setSuggestedCustomisation(undefined); setErrorMsg(null); setScreen("ar"); }}
             onOpenBarista={() => {
               setErrorMsg(null);
               setScreen("barista");
@@ -334,6 +338,7 @@ export function App() {
 
         {screen === "product" && selectedItem && (
           <ProductDetailScreen
+            key={selectedItem.id}
             item={selectedItem}
             initialCustomisation={suggestedCustomisation}
             isSubmittingOrder={submittingOrder}

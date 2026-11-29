@@ -54,18 +54,18 @@ export function ProductDetailScreen({
   return (
     <div className="screen-content">
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
-        <span className="pill pill-sage">Screen 04 · Product &amp; 3D</span>
+        <span className="pill pill-sage">Explore in 3D</span>
         {item.isDemoData && <span className="pill pill-demo">Unverified Demo Data</span>}
       </div>
 
-      <ModelViewerStage item={item} arMode={false} height={270} />
+      <ModelViewerStage item={item} arMode={false} height={330} />
 
       <button
         type="button"
         className="btn-copper"
         onClick={() => onOpenAr(customisation)}
       >
-        View in Spatial AR on Your Table
+        View on your table — AR
       </button>
 
       <div className="card" style={{ display: "flex", flexDirection: "column", gap: 10 }}>

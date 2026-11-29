@@ -32,13 +32,13 @@ export function AiBaristaScreen({
   return (
     <form className="screen-content" onSubmit={handleSubmit}>
       <div>
-        <span className="pill pill-sage">Screen 02 · Gemini AI Barista</span>
+        <span className="pill pill-sage">Your AI Barista</span>
         <h2 className="display-heading" style={{ fontSize: "1.55rem", marginTop: 10 }}>
           What are you in the mood for?
         </h2>
         <p className="body-muted" style={{ marginTop: 6 }}>
           Describe your craving or tap preferences below. Recommendations come
-          strictly from verified Cloud SQL menu items.
+          from the available café menu.
         </p>
       </div>
 
@@ -141,7 +141,7 @@ export function AiBaristaScreen({
           <textarea
             id="barista-prompt"
             className="text-area"
-            rows={3}
+            rows={2}
             placeholder='e.g. "I want something cold, less sweet and under ₹300."'
             value={prefs.freeTextPrompt}
             onChange={(e) =>
@@ -167,7 +167,7 @@ export function AiBaristaScreen({
       </div>
 
       <button type="submit" className="btn-primary" disabled={isLoading}>
-        {isLoading ? "Consulting AI Barista..." : "Ask AI Barista"}
+        {isLoading ? "Consulting AI Barista..." : "Find my brew"}
       </button>
     </form>
   );

@@ -102,15 +102,19 @@ export class CoffeeModelManager {
     }
 
     if (!modelRoot) {
-      modelRoot = buildCoffeeModel(productId);
+      if (productId === "cappuccino" || productId === "iced-latte" || productId === "butter-croissant") {
+        modelRoot = buildCoffeeModel(productId);
+      } else {
+        throw new Error(`Model unavailable for ${productId}. Please choose another product.`);
+      }
     }
 
-    // Align base strictly to y = 0 so cup/plate never floats or sinks into table
-    modelRoot.updateMatrixWorld(true);
-    const box = new THREE.Box3().setFromObject(modelRoot);
-    if (Number.isFinite(box.min.y)) {
-      modelRoot.position.y -= box.min.y;
-    }
+      // Align base strictly to y = 0 and preserve glTF alphaMode BLEND / PBR sorting
+      modelRoot.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(modelRoot);
+      if (Number.isFinite(box.min.y)) {
+        modelRoot.position.y -= box.min.y;
+      }
 
     const size = box.getSize(new THREE.Vector3());
     const footprint = Math.max(size.x, size.z, 0.08) * 1.45;

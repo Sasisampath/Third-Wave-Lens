@@ -1,19 +1,22 @@
 import { loadConfig } from "./config/env.js";
+import { createDemoFallbackDatabase } from "./db/fallbackCatalog.js";
 import { runMigrations } from "./db/migrate.js";
 import { PostgresDatabase } from "./db/pool.js";
-import { CafeRepository } from "./db/repository.js";
+import { CafeRepository, type DatabaseGateway } from "./db/repository.js";
 import { GeminiBaristaService } from "./services/geminiBarista.js";
 import { createApp } from "./app.js";
 
 async function startServer(): Promise<void> {
   const config = loadConfig();
-  const db = new PostgresDatabase(config);
+  const pgDb = new PostgresDatabase(config);
+  const db: DatabaseGateway =
+    pgDb.getMode() === "unconfigured" ? createDemoFallbackDatabase() : pgDb;
   const repo = new CafeRepository(db);
   const barista = new GeminiBaristaService(config);
 
-  if (config.runMigrationsOnStartup && db.getMode() !== "unconfigured") {
+  if (config.runMigrationsOnStartup && pgDb.getMode() !== "unconfigured") {
     try {
-      const applied = await runMigrations(db);
+      const applied = await runMigrations(pgDb);
       console.log(
         applied.length > 0
           ? `Startup migrations applied: ${applied.join(", ")}`
@@ -36,7 +39,7 @@ async function startServer(): Promise<void> {
   const shutdown = async (signal: string) => {
     console.log(`Received ${signal}, shutting down gracefully...`);
     server.close(async () => {
-      await db.close();
+      await pgDb.close();
       process.exit(0);
     });
   };

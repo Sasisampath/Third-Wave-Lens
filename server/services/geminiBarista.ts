@@ -256,6 +256,19 @@ export class GeminiBaristaService {
       };
     }
 
+    if (this.config.skipGemini && !this.adapter) {
+      const fallbackItems = buildFallbackRecommendations(preferences, menuItems);
+      return {
+        source: "fallback",
+        modelUsed: "demo-fallback-matcher",
+        summary:
+          "Curated café picks matched from our menu (demo fallback mode).",
+        fallbackNotice:
+          "Demo fallback active — matched deterministically from the menu while live Gemini inference is paused.",
+        recommendations: fallbackItems
+      };
+    }
+
     const catalogForPrompt = menuItems.map((item) => ({
       menuItemId: item.id,
       name: item.name,

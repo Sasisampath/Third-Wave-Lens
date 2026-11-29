@@ -1,3 +1,17 @@
+# Approved branding update — 29 November 2026
+
+The user supplied original Third Wave Coffee references IMG_9888.PNG (splash), IMG_9889.PNG (home), IMG_9890.PNG (menu), TWC_logo_without_R-01.png, and images.jpeg (Google Cloud mark). These take precedence over the earlier visual direction below.
+
+- Primary navy #243949; warm cream #FFEBC9; background #F5F1EE; gold #CCAD84; white cards #FFFFFF.
+- Use the original supplied logos unchanged, at their original proportions. Welcome/splash hierarchy: Third Wave Coffee logo, Third Wave Lens, Powered by Google Cloud with the supplied Cloud mark.
+- White rounded menu cards, real product photographs, All/Hot/Cold/Food filters, prominent View in AR and Add to Order actions.
+- Keep existing screen flow, preference/customisation handlers and 8th Wall tracking/placement. AR changes are visual styling; new model support is confined to the product ID/asset boundary.
+- Only available backend menu records with reachable assets enter the product UI. Retain database IDs/prices; no invented frontend catalogue.
+- Independent hackathon concept, demo menu data, simulated orders. No wallet, payment, profile, loyalty or screenshot backgrounds.
+- Priority: working output, stable build, brand alignment, visual polish.
+
+---
+
 # DESIGN.md — Third Wave Lens Visual & Spatial Experience
 
 ## Aesthetic Direction

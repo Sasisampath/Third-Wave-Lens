@@ -1,24 +1,24 @@
 :root {
-  --bg-canvas: #f2ebe1;
-  --bg-shell: #faf6f0;
+  --bg-canvas: #F5F1EE;
+  --bg-shell: #F5F1EE;
   --bg-card: #ffffff;
-  --bg-soft: #f4ece0;
-  --bg-espresso: #1e1712;
-  --ink-primary: #1e1712;
-  --ink-secondary: #5f5044;
-  --ink-muted: #8a796b;
-  --accent-copper: #b86b35;
-  --accent-copper-dark: #975222;
-  --accent-sage: #2f5d47;
-  --accent-sage-soft: #e6f0ea;
-  --accent-amber-soft: #fdf2e4;
-  --border-warm: #e5dacb;
+  --bg-soft: #FFEBC9;
+  --bg-espresso: #243949;
+  --ink-primary: #243949;
+  --ink-secondary: #536370;
+  --ink-muted: #647480;
+  --accent-copper: #243949;
+  --accent-copper-dark: #344f64;
+  --accent-sage: #243949;
+  --accent-sage-soft: #FFEBC9;
+  --accent-amber-soft: #FFEBC9;
+  --border-warm: #e7e0d9;
   --shadow-soft: 0 12px 32px rgba(30, 23, 18, 0.08);
   --shadow-card: 0 4px 16px rgba(30, 23, 18, 0.05);
   --radius-xl: 24px;
   --radius-lg: 18px;
   --radius-md: 12px;
-  --font-display: "Fraunces", Georgia, serif;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
@@ -30,7 +30,7 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background: radial-gradient(circle at top, #f7efe4 0%, #e9dfd1 100%);
+  background: #F5F1EE;
   color: var(--ink-primary);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -77,7 +77,7 @@ textarea {
   align-items: center;
   justify-content: space-between;
   padding: 14px 18px;
-  background: rgba(250, 246, 240, 0.92);
+  background: #FFEBC9;
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-warm);
   position: sticky;
@@ -189,8 +189,8 @@ textarea {
 
 .pill-demo {
   background: var(--accent-amber-soft);
-  color: #8c4c1c;
-  border: 1px solid #efd3b5;
+  color: #243949;
+  border: 1px solid #CCAD84;
 }
 
 .card {
@@ -202,7 +202,7 @@ textarea {
 }
 
 .hero-card {
-  background: linear-gradient(155deg, #271d16 0%, #3d2a1d 60%, #5b3b24 100%);
+  background: #243949;
   color: #fbf7f2;
   border-radius: var(--radius-xl);
   padding: 24px 20px;
@@ -234,7 +234,7 @@ textarea {
 }
 
 .btn-primary:hover {
-  background: #30241c;
+  background: #344f64;
 }
 
 .btn-primary:disabled {
@@ -374,21 +374,21 @@ textarea {
 
 .status-banner.info {
   background: var(--accent-amber-soft);
-  color: #7c4316;
-  border: 1px solid #efd3b5;
+  color: #243949;
+  border: 1px solid #CCAD84;
 }
 
 .status-banner.success {
   background: var(--accent-sage-soft);
-  color: #214635;
-  border: 1px solid #bfd7c8;
+  color: #243949;
+  border: 1px solid #CCAD84;
 }
 
 .viewer-box {
   width: 100%;
   height: 290px;
   border-radius: var(--radius-xl);
-  background: linear-gradient(180deg, #f7efe4 0%, #eadbc8 100%);
+  background: #FFEBC9;
   border: 1px solid var(--border-warm);
   position: relative;
   overflow: hidden;
@@ -424,3 +424,51 @@ textarea {
   font-size: 0.72rem;
   color: var(--ink-muted);
 }
+
+/* Reference-led brand refresh; screen handlers and spatial tracking remain intact. */
+:root { --brand-navy: #243949; --brand-cream: #FFEBC9; --brand-gold: #CCAD84; }
+button { min-height: 44px; }
+button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid #CCAD84; outline-offset: 3px; }
+.brand-lockup img { width: 64px; height: 48px; object-fit: contain; border-radius: 0; }
+.brand-title { font-weight: 750; font-size: .95rem; }
+.brand-sub { text-transform: none; letter-spacing: 0; font-size: .63rem; margin-top: 5px; }
+.display-heading { font-weight: 700; letter-spacing: -.045em; }
+.phone-shell:has(.welcome-screen) .top-bar { display: none; }
+.welcome-screen { background: #FFEBC9; padding: 20px 24px 12px; gap: 14px; text-align: center; }
+.splash-branding { display: flex; align-items: center; flex-direction: column; gap: 5px; }
+.original-logo { width: 194px; height: auto; display: block; object-fit: contain; }
+.product-wordmark { color: #243949; font-weight: 750; font-size: 1.12rem; margin: 2px 0 5px; letter-spacing: -.02em; }
+.cloud-lockup { display: inline-flex; align-items: center; justify-content: center; gap: 7px; color: #536370; font-size: .72rem; }
+.cloud-lockup img { width: 25px; height: 20px; object-fit: contain; }
+.welcome-copy { margin-top: 12px; }
+.eyebrow { color: #647480; font-weight: 700; text-transform: uppercase; letter-spacing: .11em; font-size: .63rem; margin: 0 0 10px; }
+.welcome-copy h1 { font-size: clamp(2rem, 8vw, 2.65rem); line-height: 1.08; }
+.welcome-copy .body-muted { font-size: .84rem; max-width: 265px; margin: 12px auto 0; }
+.welcome-product { width: 100%; height: 220px; object-fit: contain; border-radius: 22px; background: #fff; }
+.welcome-actions { display: grid; gap: 10px; }
+.btn-primary, .btn-copper { background: #243949; color: #fff; min-height: 50px; border-radius: 14px; }
+.btn-primary:hover, .btn-copper:hover { background: #344f64; }
+.btn-primary span { margin-left: auto; }
+.btn-secondary { border-color: #CCAD84; border-radius: 14px; min-height: 48px; }
+.welcome-disclosure, .data-disclosure { font-size: .67rem; color: #647480; line-height: 1.5; margin: 0; text-align: center; }
+.connection-note { font-size: .66rem; color: #647480; margin: 0; }
+.phone-shell:has(.welcome-screen) .footer-note { background: #FFEBC9; font-size: .62rem; padding-top: 0; }
+.menu-screen { gap: 20px; }
+.menu-screen .display-heading { font-size: 1.9rem; }
+.menu-intro { font-size: .82rem; margin-top: 10px; }
+.menu-filters { display: flex; gap: 9px; }
+.menu-filters .chip { flex: 1; padding: 10px 12px; }
+.menu-list { display: grid; gap: 14px; }
+.menu-product-card { display: grid; grid-template-columns: 115px minmax(0, 1fr); gap: 14px; padding: 14px; background: #fff; border-radius: 22px; border: 1px solid #ece5df; }
+.product-photo-button { padding: 0; border: 0; background: #F5F1EE; border-radius: 16px; overflow: hidden; }
+.product-photo-button img { display: block; width: 100%; height: 130px; object-fit: contain; }
+.menu-product-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+.menu-product-copy .eyebrow { margin: 3px 0 0; font-size: .58rem; }
+.menu-product-copy .section-heading { font-size: 1.02rem; line-height: 1.3; }
+.menu-product-copy .body-muted { font-size: .72rem; line-height: 1.45; }
+.menu-product-copy .price-tag { font-size: 1rem; margin-top: auto; padding-top: 4px; }
+.menu-product-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; grid-column: 1 / -1; }
+.menu-product-actions button { font-size: .75rem; padding: 10px; min-height: 44px; }
+.viewer-box { border-color: #CCAD84; }
+@media(max-width: 350px) { .welcome-screen { padding-inline: 18px; } .menu-product-card { grid-template-columns: 92px minmax(0,1fr); gap: 10px; } .brand-title { font-size: .82rem; } }
+@media(prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

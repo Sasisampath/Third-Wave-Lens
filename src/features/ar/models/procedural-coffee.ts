@@ -451,14 +451,21 @@ export function buildButterCroissantModel(): THREE.Group {
   return group;
 }
 
-export function buildCoffeeModel(id: CoffeeModelId): THREE.Group {
+export function buildCoffeeModel(id: string): THREE.Group {
   switch (id) {
     case "cappuccino":
+    case "americano":
+    case "hot-chocolate":
       return buildCappuccinoModel();
     case "iced-latte":
+    case "lemon-iced-tea":
+    case "iced-matcha-latte":
       return buildIcedLatteModel();
     case "butter-croissant":
+    case "cheesecake":
       return buildButterCroissantModel();
+    default:
+      return buildCappuccinoModel();
   }
 }
 

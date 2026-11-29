@@ -1,151 +1,33 @@
-import type {
-  DrinkCustomisation,
-  MenuItem,
-  RecommendationResponse
-} from "../../shared/types.ts";
-
+import { useState } from "react";
+import type { DrinkCustomisation, MenuItem, RecommendationResponse } from "../../shared/types.ts";
 interface RecommendationsScreenProps {
   mode: "recommendations" | "menu";
   recommendationData: RecommendationResponse | null;
   menuItems: MenuItem[];
   isLoading: boolean;
   error: string | null;
-  onSelectProduct: (
-    item: MenuItem,
-    suggestedCustomisation?: DrinkCustomisation
-  ) => void;
+  onSelectProduct: (item: MenuItem, suggestedCustomisation?: DrinkCustomisation) => void;
+  onViewAr: (item: MenuItem) => void;
   onOpenBarista: () => void;
 }
-
-export function RecommendationsScreen({
-  mode,
-  recommendationData,
-  menuItems,
-  isLoading,
-  error,
-  onSelectProduct,
-  onOpenBarista
-}: RecommendationsScreenProps) {
+export function RecommendationsScreen({ mode, recommendationData, menuItems, isLoading, error, onSelectProduct, onViewAr, onOpenBarista }: RecommendationsScreenProps) {
+  const [category, setCategory] = useState("All");
   const isAiMode = mode === "recommendations" && recommendationData !== null;
-
-  return (
-    <div className="screen-content">
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
-        <span className="pill pill-sage">
-          {isAiMode ? "Screen 03 · Personalised Picks" : "Café Menu · Cloud SQL"}
-        </span>
-        <span className="pill pill-demo">Demo Menu Data</span>
-      </div>
-
-      <div>
-        <h2 className="display-heading" style={{ fontSize: "1.55rem" }}>
-          {isAiMode ? "Crafted for your mood" : "Curated Demonstration Menu"}
-        </h2>
-        <p className="body-muted" style={{ marginTop: 6 }}>
-          {isAiMode
-            ? recommendationData.summary
-            : "Live demonstration items served directly from Cloud SQL PostgreSQL. Tap any item to view 3D, place in AR, or customise."}
-        </p>
-      </div>
-
-      {isAiMode && recommendationData.fallbackNotice && (
-        <div className="status-banner info">
-          <strong>Gemini Fallback Mode:</strong> {recommendationData.fallbackNotice}
-        </div>
-      )}
-
-      {error && <div className="status-banner error">{error}</div>}
-      {isLoading && <div className="card">Loading menu from Cloud SQL...</div>}
-
-      {isAiMode ? (
-        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-          {recommendationData.recommendations.map((rec) => (
-            <article
-              key={rec.menuItem.id}
-              className="card"
-              style={{ display: "flex", flexDirection: "column", gap: 12 }}
-            >
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span className="pill pill-sage">
-                  #{rec.rank} Pick · {rec.matchScore}% Match
-                </span>
-                <span className="price-tag">₹{rec.menuItem.priceInr}</span>
-              </div>
-
-              <div className="product-visual">
-                <img src={rec.menuItem.imagePath} alt={rec.menuItem.name} />
-              </div>
-
-              <div>
-                <h3 className="section-heading">{rec.menuItem.name}</h3>
-                <p className="body-muted" style={{ marginTop: 4 }}>
-                  {rec.reason}
-                </p>
-              </div>
-
-              <div className="chip-grid">
-                <span className="pill pill-cloud">{rec.menuItem.temperature.toUpperCase()}</span>
-                <span className="pill pill-cloud">{rec.menuItem.servingSizeLabel}</span>
-                {rec.menuItem.tastingNotes.slice(0, 2).map((note) => (
-                  <span key={note} className="pill pill-cloud">
-                    {note}
-                  </span>
-                ))}
-              </div>
-
-              <button
-                type="button"
-                className="btn-primary"
-                onClick={() =>
-                  onSelectProduct(rec.menuItem, rec.suggestedCustomisation)
-                }
-              >
-                Explore 3D &amp; Customise
-              </button>
-            </article>
-          ))}
-        </div>
-      ) : (
-        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-          {menuItems.map((item) => (
-            <article
-              key={item.id}
-              className="card"
-              style={{ display: "flex", flexDirection: "column", gap: 12 }}
-            >
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span className="pill pill-cloud">
-                  {item.temperature === "room" ? "BAKERY" : `${item.temperature.toUpperCase()} COFFEE`}
-                </span>
-                <span className="price-tag">₹{item.priceInr}</span>
-              </div>
-
-              <div className="product-visual">
-                <img src={item.imagePath} alt={item.name} />
-              </div>
-
-              <div>
-                <h3 className="section-heading">{item.name}</h3>
-                <p className="body-muted" style={{ marginTop: 4 }}>
-                  {item.shortTagline}
-                </p>
-              </div>
-
-              <button
-                type="button"
-                className="btn-primary"
-                onClick={() => onSelectProduct(item)}
-              >
-                View 3D, AR &amp; Order
-              </button>
-            </article>
-          ))}
-        </div>
-      )}
-
-      <button type="button" className="btn-secondary" onClick={onOpenBarista}>
-        Refine Preferences with AI Barista
-      </button>
-    </div>
-  );
+  const records = isAiMode ? recommendationData.recommendations.map(r => ({ item: r.menuItem, reason: r.reason, suggested: r.suggestedCustomisation })) : menuItems.map(item => ({ item, reason: item.shortTagline, suggested: undefined }));
+  const shown = records.filter(({ item }) => category === "All" || (category === "Food" ? item.category === "bakery" || item.temperature === "room" : item.temperature === category.toLowerCase()));
+  return <div className="screen-content menu-screen">
+    <div><p className="eyebrow">Third Wave Coffee · Demo menu</p><h1 className="display-heading">{isAiMode ? "Your perfect picks" : "Something for every mood."}</h1><p className="body-muted menu-intro">{isAiMode ? recommendationData.summary : "Discover your next favourite. Explore it in 3D, then see it on your table."}</p></div>
+    {isAiMode && recommendationData.fallbackNotice && <div className="status-banner info">{recommendationData.fallbackNotice}</div>}
+    <div className="menu-filters" aria-label="Menu categories">{["All", "Hot", "Cold", "Food"].map(c => <button key={c} type="button" className={`chip ${c === category ? "active" : ""}`} aria-pressed={c === category} onClick={() => setCategory(c)}>{c}</button>)}</div>
+    {error && <div role="alert" className="status-banner error">{error}</div>}
+    {isLoading && <div role="status" className="card">Finding your favourites…</div>}
+    {!isLoading && !error && shown.length === 0 && <div className="card"><p className="body-muted">No available products in this category yet. Try another category.</p></div>}
+    <div className="menu-list">{shown.map(({ item, reason, suggested }) => <article key={item.id} className="menu-product-card">
+      <button type="button" className="product-photo-button" onClick={() => onSelectProduct(item, suggested)} aria-label={`View ${item.name} details`}><img src={item.imagePath} alt={item.name} loading="lazy" width="240" height="240" /></button>
+      <div className="menu-product-copy"><span className="eyebrow">{item.temperature === "room" ? "Food" : item.temperature === "cold" ? "Cold" : "Hot"}</span><h2 className="section-heading">{item.name}</h2><p className="body-muted">{reason}</p><strong className="price-tag">₹{item.priceInr}</strong></div>
+      <div className="menu-product-actions"><button type="button" className="btn-primary" onClick={() => onViewAr(item)}>View in AR <span aria-hidden="true">↗</span></button><button type="button" className="btn-secondary" onClick={() => onSelectProduct(item, suggested)}>Add to Order</button></div>
+    </article>)}</div>
+    <p className="data-disclosure">Menu prices are demo data. Orders are simulated.</p>
+    <button type="button" className="btn-secondary" onClick={onOpenBarista}>Find my brew with AI</button>
+  </div>;
 }
